@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#10271f" />
+  <title>Bakso Pak Fil — Cerita dari Kampung</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23dce8c5'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='38'%3E%F0%9F%8D%9C%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="game.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Bakso Pak Fil">
+        <span class="brand-mark">🍜</span><span><b>BAKSO PAK FIL</b><small>cerita dari kampung</small></span>
+      </a>
+      <div class="top-stats">
+        <div class="stat"><span class="stat-icon">💵</span><span><small>MODAL USAHA</small><b id="cash">Rp150.000</b></span></div>
+        <div class="stat"><span class="stat-icon">📈</span><span><small>LABA HARI INI</small><b id="profit">Rp0</b></span></div>
+        <div class="stat"><span class="stat-icon">🏆</span><span><small>REPUTASI</small><b id="reputation">Bintang 1</b></span></div>
+      </div>
+      <button class="icon-button" id="soundBtn" title="Suara" aria-label="Suara">🔊</button>
+    </header>
+
+    <section class="game-layout">
+      <section class="world-card">
+        <div class="world-topline">
+          <div class="day-label"><span class="live-dot"></span><span id="dayLabel">HARI 1 · SENIN</span></div>
+          <div class="weather" id="weather">☀️ Cerah</div>
+          <button class="map-toggle" id="mapBtn">🗺️ <span>Pilih tempat</span></button>
+        </div>
+        <div class="scene-wrap">
+          <canvas id="scene" aria-label="Pemandangan kampung dan gerobak bakso Pak Fil"></canvas>
+          <div class="scene-shade"></div>
+          <div class="scene-location"><span class="pin">⌖</span><span id="locationLabel">Pinggir sawah</span><span class="crowd-pill" id="crowdLabel">Sepi</span></div>
+          <div class="scene-time"><span id="clock">04:00</span><i></i><span id="period">PAGI</span></div>
+          <div id="prayerBanner" class="prayer-banner hidden"><span>🕌</span><span><b id="prayerTitle">Waktunya sholat</b><small>Masjid kampung menanti</small></span><button id="prayBtn">Berangkat</button></div>
+          <div id="toast" class="toast"></div>
+          <div class="scene-caption"><span>DESA SUKAMAJU</span><span id="sceneStatus">Gerobak siap dibuka</span></div>
+        </div>
+        <div class="world-footer">
+          <div class="foot-stat"><span>👥</span><div><small>ANTRIAN</small><b id="queueCount">0 pelanggan</b></div></div>
+          <div class="foot-stat"><span>🍲</span><div><small>BAKSO SIAP</small><b id="stockCount">0 porsi</b></div></div>
+          <div class="foot-stat"><span>⭐</span><div><small>ULASAN</small><b id="reviewText">"Semoga laris, Pak!"</b></div></div>
+          <button class="sound-toggle" id="musicBtn">♫ <span>Suasana kampung</span></button>
+        </div>
+      </section>
+
+      <aside class="side-panel">
+        <div class="panel-heading"><div><span class="eyebrow">PERJALANAN USAHA</span><h1 id="businessTitle">Warung gerobak</h1></div><div class="level-badge" id="level">01</div></div>
+        <div class="progress-block"><div class="progress-copy"><span>Menuju warung impian</span><b id="goalText">Rp0 / Rp500 rb</b></div><div class="progress-track"><i id="goalBar"></i></div></div>
+        <div class="tab-row"><button class="tab active" data-tab="usaha">Usaha</button><button class="tab" data-tab="catatan">Catatan <span class="unread-dot"></span></button></div>
+        <section id="usahaTab" class="tab-content">
+          <div class="section-title"><span>KEGIATAN HARI INI</span><span class="open-badge" id="stallStatus">TUTUP</span></div>
+          <div class="action-list">
+            <button class="action-card primary" id="sellBtn"><span class="action-icon">🥣</span><span class="action-copy"><b>Buka & layani pembeli</b><small>Jual semangkuk bakso hangat</small></span><span class="action-arrow">↗</span></button>
+            <div class="action-grid">
+              <button class="action-card" id="stockBtn"><span class="action-icon">🧺</span><span class="action-copy"><b>Belanja bahan</b><small>Isi stok dagangan</small></span></button>
+              <button class="action-card" id="upgradeBtn"><span class="action-icon">✨</span><span class="action-copy"><b>Perbaiki gerobak</b><small id="upgradeCost">Biar makin menarik</small></span></button>
+            </div>
+          </div>
+          <div class="section-title menu-title"><span>MENU HARI INI</span><button id="recipeBtn">Atur resep ✎</button></div>
+          <div class="menu-card"><div class="bowl">🍜</div><div class="menu-info"><b id="menuName">Bakso Kampung</b><small id="recipeSummary">Kuah kaldu · mie · bawang</small><div class="menu-meta"><span id="menuPrice">Rp15.000</span><span>·</span><span id="costPrice">Modal Rp8.000</span></div></div><span class="menu-rating">★ <span id="dishRating">4.6</span></span></div>
+          <div class="spot-card"><div class="spot-icon">📍</div><div><b id="spotName">Pinggir sawah</b><small id="spotDesc">Teduh dan nyaman · pengunjung sedikit</small></div><button id="spotChange">Ganti</button></div>
+          <div class="event-log"><div class="log-heading"><b>CATATAN PAK FIL</b><span id="logDate">04:00</span></div><div id="logEntries" class="log-entries"></div></div>
+        </section>
+        <section id="catatanTab" class="tab-content hidden">
+          <div class="section-title"><span>BUKU USAHA</span><span class="open-badge">HARI <span id="ledgerDay">1</span></span></div>
+          <div class="ledger-cards"><div><small>Total penjualan</small><b id="totalSales">Rp0</b></div><div><small>Total biaya</small><b id="totalCosts">Rp0</b></div><div><small>Porsi terjual</small><b id="totalBowls">0</b></div><div><small>Sholat berjamaah</small><b id="prayerCount">0 / 4</b></div></div>
+          <div class="ledger-note"><span>📝</span><p id="ledgerNote">Usaha besar dimulai dari satu mangkuk. Atur lokasi, belanja bahan, lalu buka gerobakmu.</p></div>
+          <button class="wide-button" id="endDayBtn">Tutup hari & istirahat <span>→</span></button>
+          <div class="achievement"><span>🎯</span><div><b>Target hari ini</b><small id="dailyGoal">Layani 5 pelanggan</small></div><span class="check" id="dailyCheck">○</span></div>
+        </section>
+      </aside>
+    </section>
+
+    <footer class="bottom-bar"><span>Hidupkan usaha, jaga ibadah, bangun mimpi bersama Pak Fil.</span><span class="controls-hint">WAKTU BERJALAN OTOMATIS <i>•</i> klik aksi untuk bermain</span></footer>
+  </main>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Tutup">×</button>
+      <div class="modal-kicker" id="modalKicker">WARUNG PAK FIL</div><h2 id="modalTitle">Pilih aksi</h2><p id="modalText"></p>
+      <div id="modalChoices" class="modal-choices"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </section>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
